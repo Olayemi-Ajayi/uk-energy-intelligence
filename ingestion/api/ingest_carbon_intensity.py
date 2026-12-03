@@ -5,7 +5,7 @@ import requests
 
 OUTPUT_DIR = os.path.join("data", "processed")
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "carbon_intensity_processed.parquet")
-API_URL = "https://api.carbonintensity.org.uk/intensity/stats/2026-01-01T00:00Z/2026-01-07T00:00Z"
+API_URL = "https://api.carbonintensity.org.uk/intensity/2026-01-01T00:00Z/2026-01-07T00:00Z"
 
 
 def fetch_carbon_intensity(api_url: str, output_parquet: str) -> pd.DataFrame:
@@ -46,4 +46,4 @@ if __name__ == "__main__":
     start_time = datetime.now()
     fetch_carbon_intensity(API_URL, OUTPUT_FILE)
     elapsed = (datetime.now() - start_time).total_seconds()
-    print(f"--- Pipeline Execution Completed in {elapsed:.2f} seconds ---")
+print(f"--- Pipeline Execution Completed in {elapsed:.2f} seconds ---")
